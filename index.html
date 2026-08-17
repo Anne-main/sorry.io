@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okay... Hear Me Out 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Poppins,sans-serif;
+    color:white;
+    background:#170b11;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(135deg,rgba(35,10,20,.75),rgba(5,5,10,.75)),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=90");
+    background-size:cover;
+    background-position:center;
+    animation:zoom 18s infinite alternate ease-in-out;
+}
+
+@keyframes zoom{
+    from{transform:scale(1)}
+    to{transform:scale(1.1)}
+}
+
+/* PETALS */
+
+.petal{
+    position:fixed;
+    top:-40px;
+    z-index:2;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:.1;
+    }
+}
+
+/* MAIN */
+
+main{
+    position:relative;
+    z-index:5;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:min(550px,95vw);
+    padding:42px 30px;
+    text-align:center;
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:30px;
+    box-shadow:0 30px 100px #0009;
+    animation:enter 1s ease;
+}
+
+@keyframes enter{
+    from{opacity:0;transform:scale(.8) translateY(30px)}
+    to{opacity:1;transform:none}
+}
+
+.emoji{
+    font-size:60px;
+    margin-bottom:10px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    50%{transform:translateY(-8px) rotate(5deg)}
+}
+
+h1{
+    font-family:"DM Serif Display",serif;
+    font-size:48px;
+    font-weight:400;
+}
+
+h2{
+    font-family:"DM Serif Display",serif;
+    font-size:35px;
+    font-weight:400;
+}
+
+p{
+    margin:18px auto;
+    line-height:1.8;
+    color:#eee;
+}
+
+.small{
+    font-size:12px;
+    opacity:.65;
+}
+
+/* BUTTONS */
+
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:25px;
+}
+
+button{
+    border:0;
+    padding:13px 22px;
+    border-radius:50px;
+    cursor:pointer;
+    font-family:Poppins;
+    color:white;
+    background:#d85d72;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 10px 30px #d85d7266;
+}
+
+.secondary{
+    background:rgba(255,255,255,.12);
+}
+
+/* SCREENS */
+
+.screen{display:none}
+.screen.active{display:block;animation:fade .5s ease}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:none}
+}
+
+/* RUNAWAY BUTTON */
+
+#no{
+    position:relative;
+}
+
+/* HEART */
+
+.bigHeart{
+    font-size:90px;
+    animation:heart 1.2s infinite;
+}
+
+@keyframes heart{
+    50%{transform:scale(1.2)}
+}
+
+/* FINAL */
+
+.final{
+    background:rgba(255,255,255,.12);
+    padding:25px;
+    border-radius:20px;
+    margin-top:20px;
+}
+
+.signature{
+    font-family:"DM Serif Display";
+    font-size:27px;
+    margin-top:20px;
+    color:#ffb4c0;
+}
+
+@media(max-width:500px){
+    h1{font-size:40px}
+    .card{padding:35px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- FLOWERS -->
+<div class="petal" style="left:5%;animation-duration:9s">🌸</div>
+<div class="petal" style="left:15%;animation-duration:13s;animation-delay:2s">🌹</div>
+<div class="petal" style="left:28%;animation-duration:10s;animation-delay:4s">🌷</div>
+<div class="petal" style="left:42%;animation-duration:15s">🌸</div>
+<div class="petal" style="left:58%;animation-duration:11s;animation-delay:3s">🌹</div>
+<div class="petal" style="left:73%;animation-duration:14s">🌺</div>
+<div class="petal" style="left:88%;animation-duration:10s;animation-delay:5s">🌸</div>
+
+<main>
+
+<div class="card">
+
+<!-- SCREEN 1 -->
+
+<div class="screen active" id="s1">
+
+<div class="emoji">👀</div>
+
+<h1>Okay...</h1>
+
+<p>
+I have something to tell you.
+<br>
+But please don't judge me yet 😭
+</p>
+
+<div class="buttons">
+<button onclick="go(2)">Okay, tell me 👀</button>
+</div>
+
+</div>
+
+
+<!-- SCREEN 2 -->
+
+<div class="screen" id="s2">
+
+<div class="emoji">🥺</div>
+
+<h2>Are you sure?</h2>
+
+<p>
+Because once you click this...
+there's no going back.
+</p>
+
+<div class="buttons">
+
+<button onclick="go(3)">
+Yes 😭
+</button>
+
+<button class="secondary" onclick="go(1)">
+Actually never mind
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SCREEN 3 -->
+
+<div class="screen" id="s3">
+
+<div class="emoji">🤦🏽‍♂️</div>
+
+<h2>Okay... I messed up.</h2>
+
+<p>
+And before I start explaining myself...
+I need to ask you something.
+</p>
+
+<div class="buttons">
+
+<button onclick="go(4)">
+What? 🤨
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SCREEN 4 -->
+
+<div class="screen" id="s4">
+
+<div class="emoji">👉👈</div>
+
+<h2>Do you accept apologies?</h2>
+
+<p>
+Choose wisely.
+There may or may not be consequences. 😂
+</p>
+
+<div class="buttons">
+
+<button onclick="go(5)">
+Yes ❤️
+</button>
+
+<button id="no" class="secondary">
+No 😤
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SCREEN 5 -->
+
+<div class="screen" id="s5">
+
+<div class="emoji">🌹</div>
+
+<h2>Good...</h2>
+
+<p>
+Because I brought flowers.
+<br><br>
+And no, you can't return them. 😂
+</p>
+
+<div class="buttons">
+
+<button onclick="go(6)">
+Continue 🌷
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SCREEN 6 -->
+
+<div class="screen" id="s6">
+
+<div class="emoji">🫣</div>
+
+<h2>Here goes...</h2>
+
+<p>
+I was wrong.
+<br>
+I know I hurt you.
+<br>
+And honestly...
+you deserved better from me.
+</p>
+
+<div class="buttons">
+
+<button onclick="go(7)">
+Okay... 👀
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SCREEN 7 -->
+
+<div class="screen" id="s7">
+
+<div class="bigHeart">❤️</div>
+
+<h2>I'm really sorry.</h2>
+
+<p>
+Not the quick “sorry” you send just to end an argument.
+<br><br>
+The real one.
+The one where I actually mean it.
+</p>
+
+<div class="final">
+
+<p>
+I can't change what happened,
+but I can change what happens next.
+</p>
+
+<div class="signature">
+So... can we start again? 🌷
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button onclick="celebrate()">
+Come here 🫶
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+
+<script>
+
+/* SCREEN NAVIGATION */
+
+function go(number){
+
+    document.querySelectorAll(".screen")
+    .forEach(s=>s.classList.remove("active"));
+
+    document.getElementById("s"+number)
+    .classList.add("active");
+}
+
+
+/* RUNAWAY NO BUTTON 😂 */
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+    const x=(Math.random()*180)-90;
+    const y=(Math.random()*100)-50;
+
+    no.style.transform=
+    `translate(${x}px,${y}px)`;
+
+});
+
+no.addEventListener("click",()=>{
+
+    no.innerHTML="Okay okay 😭";
+
+    setTimeout(()=>{
+
+        no.style.transform="none";
+        no.innerHTML="No 😤";
+
+    },1000);
+
+});
+
+
+/* CELEBRATION */
+
+function celebrate(){
+
+    for(let i=0;i<50;i++){
+
+        const item=document.createElement("div");
+
+        item.innerHTML=
+        ["❤️","🌹","🌸","💗","✨","🫶","🌷"]
+        [Math.floor(Math.random()*7)];
+
+        item.style.position="fixed";
+        item.style.left="50%";
+        item.style.top="50%";
+        item.style.fontSize=(15+Math.random()*25)+"px";
+        item.style.zIndex="100";
+        item.style.pointerEvents="none";
+
+        document.body.appendChild(item);
+
+        const x=(Math.random()-.5)*700;
+        const y=(Math.random()-.5)*700;
+
+        item.animate([
+
+            {
+                transform:"translate(-50%,-50%) scale(.3)",
+                opacity:1
+            },
+
+            {
+                transform:
+                `translate(calc(-50% + ${x}px),
+                calc(-50% + ${y}px))
+                rotate(${Math.random()*720}deg)
+                scale(1.5)`,
+                opacity:0
+            }
+
+        ],{
+
+            duration:1800+Math.random()*1000,
+            easing:"cubic-bezier(.2,.8,.3,1)"
+
+        });
+
+        setTimeout(()=>item.remove(),3000);
+    }
+
+}
+
+</script>
+
+</body>
+</html>
